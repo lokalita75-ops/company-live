@@ -389,9 +389,9 @@ function tick(){
   var live=feedState==='live';
   var pill=document.getElementById('livepill');
   pill.className='livepill'+(live?'':' off');
-  pill.innerHTML='<i></i>'+(live?'Live':'Reconnecting');
+  pill.innerHTML='<i></i>'+(live?'Live':(lastOk?'Reconnecting':'Connecting'));
   document.getElementById('fFeed').textContent=lastOk?('feed read '+ago(now-lastOk)+' ago'):'connecting…';
-  document.getElementById('feedstate').textContent=live?'live':'reconnecting';
+  document.getElementById('feedstate').textContent=live?'live':(lastOk?'reconnecting':'reading');
   document.querySelectorAll('[data-age]').forEach(function(el){
     var t=parseInt(el.getAttribute('data-age'),10);
     if(t) el.textContent=ago(now-t)+' ago';
@@ -405,7 +405,7 @@ function tick(){
   if(lastOk&&now-lastOk>POLL_MS*3) feedState='error';
 }
 
-loadFeed(); tick();
+build(); loadFeed(); tick();
 setInterval(tick,1000);
 setInterval(loadFeed,POLL_MS);
 </script>
