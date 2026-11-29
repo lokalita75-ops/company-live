@@ -167,16 +167,21 @@ const DEPTS=[
  {name:'Stores',ar:'المتاجر',staff:['Store transfer']},
  {name:'Founder project',ar:'المشروع',staff:['Founder project agent']},
  {name:'Skills and training',ar:'المهارات',staff:['Skills department']},
- {name:'Opportunities',ar:'الفرص',staff:['Opportunities agent']}
+ {name:'Opportunities',ar:'الفرص',staff:['Opportunities agent']},
+ {name:'مبيعات',ar:'Sales',staff:['Sales desk agent']},
+ {name:'تنظيم',ar:'Organization',staff:['Index agent']},
+ {name:'تدريب',ar:'Training',staff:['Training agent']},
+ {name:'أدوات',ar:'Tools',staff:['Tools agent']}
 ];
 
 /* desk grid: 4 + 4 + 3 */
-const LAYOUT=[[-5.7,-4.2],[-1.9,-4.2],[1.9,-4.2],[5.7,-4.2],
-              [-5.7,0],[-1.9,0],[1.9,0],[5.7,0],
-              [-3.8,4.2],[0,4.2],[3.8,4.2]];
+const LAYOUT=[[-5.7,-5.4],[-1.9,-5.4],[1.9,-5.4],[5.7,-5.4],
+              [-5.7,-1.8],[-1.9,-1.8],[1.9,-1.8],[5.7,-1.8],
+              [-5.7,1.8],[-1.9,1.8],[1.9,1.8],[5.7,1.8],
+              [-3.8,5.4],[0,5.4],[3.8,5.4]];
 
 function clean(s){return String(s==null?'':s).replace(/instinct/gi,'the team');}
-function key(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');}
+function key(s){return String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function pad(n){return String(n).padStart(2,'0');}
 function clock(ms){return new Intl.DateTimeFormat('en-GB',{timeZone:CAIRO,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(ms));}
@@ -311,7 +316,7 @@ scene.fog=new THREE.Fog(0x0e0c0d,26,54);
 
 const camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,0.1,220);
 const camTarget=new THREE.Vector3(0,0.9,0);
-const cam={theta:0,phi:1.02,r:26.6};
+const cam={theta:0,phi:0.99,r:30.5};
 function placeCamera(){
   var p=Math.min(Math.max(cam.phi,0.18),1.16), t=cam.theta;
   camera.position.set(
@@ -416,7 +421,7 @@ function signSprite(text,sub){
   var m=new THREE.Mesh(new THREE.PlaneGeometry(6.4,1.6),new THREE.MeshBasicMaterial({map:t,transparent:true}));
   return m;
 }
-var sign=signSprite('THE FLOOR','eleven desks · live');
+var sign=signSprite('THE FLOOR','fifteen desks · live');
 sign.position.set(0,4.95,-ROOM_D/2+0.13); scene.add(sign);
 
 /* ceiling beams */
@@ -441,14 +446,14 @@ function pendant(x,z){
   var pl=new THREE.PointLight(0xffcf9a,16,12,2); pl.position.y=4.1; g.add(pl); pendLights.push(pl);
   g.position.set(x,0,z); scene.add(g); return g;
 }
-pendant(-5.7,-4.2); pendant(1.9,-4.2); pendant(-1.9,0); pendant(5.7,0); pendant(-3.8,4.2); pendant(3.8,4.2);
+pendant(-5.7,-5.4); pendant(1.9,-5.4); pendant(-1.9,-1.8); pendant(5.7,-1.8); pendant(-5.7,1.8); pendant(1.9,1.8); pendant(0,5.4);
 
 /* rugs */
 function rug(x,z,w,d,color){
   var m=new THREE.Mesh(new THREE.BoxGeometry(w,0.035,d),new THREE.MeshStandardMaterial({color:color,roughness:0.96}));
   m.position.set(x,0.02,z); m.receiveShadow=true; scene.add(m);
 }
-rug(0,-4.2,18.6,3.2,0x24484a); rug(0,0,18.6,3.2,0x233c50); rug(0,4.2,14.2,3.2,0x24484a);
+rug(0,-5.4,18.6,3.2,0x24484a); rug(0,-1.8,18.6,3.2,0x233c50); rug(0,1.8,18.6,3.2,0x24484a); rug(0,5.4,14.2,3.2,0x233c50);
 
 /* plants */
 function plant(x,z,s){
