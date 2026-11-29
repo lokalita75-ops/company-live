@@ -23,7 +23,7 @@ body{color:var(--ink);font-family:var(--text);font-size:15px;line-height:24px;-w
 .wrap{max-width:1140px;margin:0 auto;padding:0 18px 56px}
 
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0 10px}
-.brand{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.brand{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
 .mark{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(124,196,176,.14),0 0 16px var(--teal-glow)}
 .topright{display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .livepill{display:inline-flex;align-items:center;gap:7px;background:rgba(124,196,176,.12);color:var(--teal);border:1px solid rgba(124,196,176,.35);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
@@ -41,6 +41,7 @@ h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.02;le
 .stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;mask-image:radial-gradient(90% 80% at 50% 40%,#000 40%,transparent 100%)}
 .scan{position:absolute;left:0;right:0;height:180px;top:-200px;background:linear-gradient(180deg,rgba(124,196,176,0),rgba(124,196,176,.07),rgba(124,196,176,0));animation:scan 12s linear infinite;pointer-events:none;z-index:0}
 .floor{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:12px}
+@media(max-width:420px){.brand{font-size:9.5px;letter-spacing:.1em}.bench{height:80px}.screen{left:48px;width:38px;height:24px;bottom:34px}.typing{bottom:62px;left:60px}}
 @media(min-width:640px){.floor{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){.floor{grid-template-columns:repeat(3,1fr)}}
 
