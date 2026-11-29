@@ -3,261 +3,411 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Company live · departments on air</title>
-<meta name="description" content="Every department, the staff on shift and what each one is doing right now, updated live.">
-<meta name="theme-color" content="#ffffff">
+<title>Company live · the floor</title>
+<meta name="description" content="A live floor plan of the company: every desk, every employee, updating as they work.">
+<meta name="theme-color" content="#f4efec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2373a89a'/%3E%3C/svg%3E">
 <style>
 :root{
-  --ink:#251f21; --ink2:#585254; --ink4:#c0bebf; --line:#eae9ea; --teal:#73a89a;
-  --page:#ffffff; --sand:#f4efec;
+  --bg:#131011; --bg2:#181415; --panel:#1d1819; --panel2:#221c1e;
+  --ink:#f4ece7; --ink2:#b3aaa5; --ink3:#7d7471; --ink4:#4a4341;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.04);
+  --teal:#7cc4b0; --teal-deep:#57a892; --teal-glow:rgba(124,196,176,.5);
+  --red:#ff5a63; --red-glow:rgba(255,90,99,.45);
   --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Naskh Arabic",Tahoma,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--page);color:var(--ink);font-family:var(--text);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px 64px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:36px}
-.brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
-.mark{width:10px;height:10px;border-radius:50%;background:var(--teal);display:inline-block}
-.topbar-clock{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
-h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
-.lede{max-width:640px;margin:0 0 8px;color:var(--ink2)}
-.fact{font-size:13px;color:var(--teal);font-weight:600;margin:0 0 24px}
-.onair{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
-.badge{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
-.badge i{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s ease-in-out infinite;display:block}
-.clock{font-size:32px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.zone,.read{font-size:12px;color:var(--ink2)}
-.read{font-variant-numeric:tabular-nums}
-.signal{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
-.signal b{width:3px;border-radius:1px;background:var(--teal);animation:bars 1.2s ease-in-out infinite;display:block}
-.signal b:nth-child(1){height:5px;animation-delay:0s}
-.signal b:nth-child(2){height:9px;animation-delay:.15s}
-.signal b:nth-child(3){height:14px;animation-delay:.3s}
-.signal b:nth-child(4){height:8px;animation-delay:.45s}
-.spot{display:flex;gap:10px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:36px}
-.spot .tag{flex:none;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-.spot p{flex:1;margin:0;font-size:14px;line-height:22px;color:var(--ink2)}
-.spot strong{color:var(--ink);font-weight:600}
-h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.3;letter-spacing:-.01em;margin:0 0 16px}
-section{margin-bottom:36px}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-.card{border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--ink4);display:block}
-.onair-pill{color:var(--teal)}
-.onair-pill i{background:var(--teal);animation:pulse 1.8s ease-in-out infinite}
-.wait-pill{color:var(--ink)}
-.wait-pill i{background:transparent;border:1px solid var(--ink)}
-.research-pill i{background:transparent;border:1px solid var(--ink4)}
-.count{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--teal)}
-.card h3{margin:0;font-size:18px;line-height:26px;font-weight:600;display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
-.card h3 span{font-size:13px;font-weight:400;color:var(--ink2)}
-.card p{margin:0;font-size:14px;line-height:22px}
-.staff{font-size:12px;line-height:18px;color:var(--ink2)}
-.timing{display:flex;flex-direction:column;gap:6px;margin-top:2px}
-.next{font-size:12px;line-height:18px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.progress{display:block;height:3px;border-radius:999px;background:var(--line);overflow:hidden}
-.progress span{display:block;height:100%;background:var(--teal);transition:width 1s linear}
-.note{font-size:12px;line-height:18px;color:var(--ink2);border-top:1px solid var(--line);padding-top:8px}
-.cap{font-size:12px;line-height:18px;color:var(--ink2);margin:12px 0 0}
-.decisions{background:var(--sand);border-radius:12px;padding:16px 18px}
-.decisions h3{margin:0 0 6px;font-size:14px;font-weight:600}
-.decisions p{margin:0;color:var(--ink2);font-size:14px;line-height:22px}
-.log{display:flex;flex-direction:column}
-.row{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
-.row:first-child{border-top:none;padding-top:0}
-.when{flex:none;width:82px;display:flex;flex-direction:column;font-size:12px;line-height:18px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.what{font-size:14px;line-height:22px;color:var(--ink2)}
-.what strong{color:var(--ink);font-weight:600}
-footer{border-top:1px solid var(--line);padding-top:16px;font-size:12px;line-height:18px;color:var(--ink2)}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.75)}}
-@keyframes bars{0%,100%{transform:scaleY(.4);opacity:.6}50%{transform:scaleY(1);opacity:1}}
-@media(min-width:760px){
-  .grid{grid-template-columns:1fr 1fr}
-  h1{font-size:40px}
-  .clock{font-size:36px}
-  .wrap{padding:0 36px 72px}
-}
+html,body{margin:0;padding:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--text);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px 56px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.mark{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(124,196,176,.14),0 0 16px var(--teal-glow)}
+.topright{display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.livepill{display:inline-flex;align-items:center;gap:7px;background:rgba(124,196,176,.12);color:var(--teal);border:1px solid rgba(124,196,176,.35);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.livepill i{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal-glow);animation:pulse 1.4s ease-in-out infinite;display:block}
+.livepill.off{background:rgba(255,255,255,.05);color:var(--ink3);border-color:var(--line)}
+.livepill.off i{background:var(--ink3);box-shadow:none;animation:none}
+
+h1{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.02;letter-spacing:-.035em;margin:14px 0 12px;color:var(--ink)}
+.lede{max-width:620px;margin:0 0 16px;color:var(--ink2);font-size:14.5px}
+.fact{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--ink3);margin:0 0 20px;letter-spacing:.02em}
+.fact b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fact i{font-style:normal;color:var(--ink4)}
+
+.stage{position:relative;background:radial-gradient(120% 90% at 50% -20%,#241e20 0%,#171314 55%,#131011 100%);border:1px solid var(--line);border-radius:26px;padding:16px;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;mask-image:radial-gradient(90% 80% at 50% 40%,#000 40%,transparent 100%)}
+.scan{position:absolute;left:0;right:0;height:180px;top:-200px;background:linear-gradient(180deg,rgba(124,196,176,0),rgba(124,196,176,.07),rgba(124,196,176,0));animation:scan 12s linear infinite;pointer-events:none;z-index:0}
+.floor{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.floor{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.floor{grid-template-columns:repeat(3,1fr)}}
+
+.pod{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s;overflow:hidden}
+.pod:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.14)}
+.pod.working{border-color:rgba(124,196,176,.28);box-shadow:0 0 0 1px rgba(124,196,176,.08),0 24px 40px -30px rgba(0,0,0,.9),0 0 34px -14px rgba(124,196,176,.35)}
+.pod.blocked{border-color:rgba(255,90,99,.3);box-shadow:0 0 34px -16px rgba(255,90,99,.35)}
+.pod.ping{animation:ping 1s ease-out}
+.pod.working .bench:after{content:"";position:absolute;left:6%;right:6%;bottom:8px;height:26px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(124,196,176,.22),rgba(124,196,176,0) 70%);filter:blur(2px);pointer-events:none}
+.bus{position:absolute;left:18px;right:18px;bottom:9px;height:1px;background:linear-gradient(90deg,rgba(124,196,176,0),rgba(124,196,176,.28),rgba(124,196,176,0));overflow:hidden;z-index:1}
+.bus span{position:absolute;top:0;width:80px;height:1px;background:linear-gradient(90deg,rgba(124,196,176,0),rgba(124,196,176,.9),rgba(124,196,176,0));box-shadow:0 0 10px var(--teal-glow);animation:bus 7s linear infinite}
+@keyframes bus{0%{left:-80px}100%{left:100%}}
+
+.bench{position:relative;height:92px;margin:-2px -4px 6px}
+.bench .ground{position:absolute;left:12%;right:12%;bottom:6px;height:14px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,0) 72%)}
+.desk{position:absolute;left:2px;right:2px;bottom:14px;height:26px;border-radius:8px;background:linear-gradient(180deg,#2a2325,#201b1d);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 18px -14px rgba(0,0,0,.95)}
+.desk:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+.screen{position:absolute;left:56px;bottom:38px;width:44px;height:28px;border-radius:4px;background:#2b2426;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.screen b{position:absolute;inset:0;background:#2b2426;transition:background .5s}
+.screen:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:12px;height:6px;border-radius:0 0 2px 2px;background:#241f20}
+.pod.working .screen b{background:linear-gradient(150deg,#9fe0cc,#4f9c88);animation:screen 3.4s ease-in-out infinite}
+.pod.working .screen{box-shadow:inset 0 0 0 1px rgba(124,196,176,.5),0 0 22px rgba(124,196,176,.55),0 0 60px -10px rgba(124,196,176,.35)}
+.pod.blocked .screen b{background:linear-gradient(150deg,#ff8b92,#d23b45)}
+.pod.blocked .screen{box-shadow:inset 0 0 0 1px rgba(255,90,99,.4),0 0 18px rgba(255,90,99,.35)}
+.pod.idle .screen b,.pod.done .screen b{background:#2e2729}
+.pod.nosignal .screen b{background:#282224}
+.mug{position:absolute;right:18px;bottom:40px;width:8px;height:10px;border-radius:2px 2px 3px 3px;background:#332b2d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.pod.working .mug:after{content:"";position:absolute;left:3px;top:-9px;width:2px;height:8px;border-radius:2px;background:rgba(124,196,176,.5);animation:steam 2.8s ease-in-out infinite}
+.kb{position:absolute;left:58px;bottom:18px;width:40px;height:3px;border-radius:2px;background:#3a3134}
+.typing{position:absolute;left:70px;bottom:70px;display:none;gap:3px}
+.pod.working .typing{display:flex}
+.typing i{width:4px;height:4px;border-radius:50%;background:var(--teal);box-shadow:0 0 6px var(--teal-glow);animation:typing 1.2s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+.plant{position:absolute;right:40px;bottom:34px;width:9px;height:11px;border-radius:2px;background:#2f2829}
+.plant:before{content:"";position:absolute;left:3px;bottom:9px;width:3px;height:9px;border-radius:2px 2px 0 0;background:#3f7d6c}
+.plant:after{content:"";position:absolute;left:-2px;bottom:13px;width:7px;height:5px;border-radius:50% 50% 50% 0;background:#4e9382}
+
+.people{position:absolute;left:12px;bottom:32px;display:flex;gap:5px;align-items:flex-end}
+.av{position:relative;width:34px;height:34px;border-radius:50%;background:#2a2325;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--ink3);transition:box-shadow .4s,color .4s,border-color .4s}
+.av.working{color:var(--teal);border-color:rgba(124,196,176,.75);box-shadow:0 0 0 4px rgba(124,196,176,.1),0 0 18px rgba(124,196,176,.4);animation:bob 3.6s ease-in-out infinite}
+.av.blocked{color:var(--red);border-color:rgba(255,90,99,.75);box-shadow:0 0 0 4px rgba(255,90,99,.1),0 0 16px rgba(255,90,99,.35)}
+.av.stalled{color:var(--red);border-color:rgba(255,90,99,.6)}
+.av.done,.av.idle{color:var(--ink3)}
+
+.podhead{display:flex;align-items:center;gap:8px}
+.dept{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.dept em{font-style:normal;font-weight:400;font-size:11px;color:var(--ink3);margin-left:6px}
+.chip{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink3);white-space:nowrap}
+.chip.working{background:rgba(124,196,176,.14);color:var(--teal)}
+.chip.blocked,.chip.stalled{background:rgba(255,90,99,.14);color:var(--red)}
+.names{font-size:10.5px;line-height:15px;color:var(--ink3);margin:5px 0 0;letter-spacing:.02em}
+.line{margin:6px 0 0;font-size:12.5px;line-height:19px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.meta{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.meta .dot{width:5px;height:5px;border-radius:50%;background:var(--ink4)}
+.pod.working .meta .dot{background:var(--teal);box-shadow:0 0 8px var(--teal-glow);animation:pulse 1.8s ease-in-out infinite}
+.pod.blocked .meta .dot,.pod.stalled .meta .dot{background:var(--red);box-shadow:0 0 8px var(--red-glow)}
+.meta .next{margin-left:auto;color:var(--teal);font-weight:600;background:rgba(124,196,176,.1);padding:2px 8px;border-radius:999px}
+.pod.nosignal{opacity:.75}
+
+.tile{position:relative;border-radius:18px;padding:14px;background:rgba(255,255,255,.02);border:1px dashed rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}
+.tile h4{margin:0;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.tile .big{font-size:34px;line-height:34px;font-weight:400;font-variant-numeric:tabular-nums;font-family:var(--display);letter-spacing:-.02em;color:var(--ink)}
+.tile .sub{font-size:11px;color:var(--ink2);line-height:16px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:38px;margin-top:auto}
+.bars i{flex:1;background:rgba(255,255,255,.09);border-radius:2px;min-height:3px}
+.bars i.on{background:linear-gradient(180deg,var(--teal),rgba(124,196,176,.35));box-shadow:0 0 10px -2px var(--teal-glow)}
+
+h2{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.25;letter-spacing:-.02em;margin:40px 0 12px;display:flex;align-items:baseline;gap:10px;color:var(--ink)}
+h2 small{font-family:var(--text);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
+
+.feed{display:flex;flex-direction:column;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.frow{display:flex;gap:10px;padding:11px 15px;border-top:1px solid var(--line2);align-items:flex-start;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+.frow:first-child{border-top:none}
+.frow .t{flex:none;width:64px;font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums;padding-top:2px}
+.frow .b{flex:1;font-size:13px;line-height:20px;color:var(--ink2)}
+.frow .b b{color:var(--ink);font-weight:600}
+.frow .b i{font-style:normal;color:var(--ink3)}
+.frow .s{flex:none;width:5px;height:5px;border-radius:50%;background:var(--ink4);margin-top:9px}
+.frow .s.working{background:var(--teal);box-shadow:0 0 8px var(--teal-glow)}
+.frow .s.blocked{background:var(--red);box-shadow:0 0 8px var(--red-glow)}
+
+.needs{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.needs{grid-template-columns:1.15fr .85fr}}
+.card{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.card h3{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.card p{margin:0;font-size:13px;line-height:20px;color:var(--ink2)}
+.card ul{margin:8px 0 0;padding-left:16px;font-size:13px;line-height:20px;color:var(--ink2)}
+.card li{margin-bottom:6px}
+.card li b{color:var(--ink);font-weight:600}
+footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;line-height:18px;color:var(--ink3)}
+
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes screen{0%,100%{opacity:1}50%{opacity:.72}}
+@keyframes steam{0%{opacity:0;transform:translateY(3px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-9px)}}
+@keyframes typing{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+@keyframes scan{0%{top:-200px}100%{top:120%}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(124,196,176,.55)}100%{box-shadow:0 0 0 22px rgba(124,196,176,0)}}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
-  .badge i,.onair-pill i,.signal b{animation:none}
-  .progress span{transition:none}
+  .scan,.av.working,.pod.working .screen b,.livepill i,.pod.working .meta .dot,.typing i{animation:none}
+  .pod,.pod:hover{transform:none}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="brand"><span class="mark"></span> Company · status board</div>
-    <div class="topbar-clock" id="topclock">Cairo 00:00:00</div>
+    <div class="brand"><span class="mark"></span> Company · the floor</div>
+    <div class="topright">
+      <span class="livepill" id="livepill"><i></i>Live</span>
+      <span id="clock">--:--:--</span>
+      <span>Cairo</span>
+    </div>
   </div>
 
   <h1>Company live</h1>
-  <p class="lede">Every department, the staff on shift and what each one is doing right now. The board is the company’s own status sheet; the clocks below run in Cairo time.</p>
-  <p class="fact" id="fact"></p>
-
-  <div class="onair">
-    <span class="badge"><i></i>On air</span>
-    <span class="clock" id="clock">00:00:00</span>
-    <span class="zone">Cairo · channel 01</span>
-    <span class="signal"><b></b><b></b><b></b><b></b></span>
-    <span class="read" id="read"></span>
+  <p class="lede">The floor, as it happens. Each desk is a department, each avatar is the person on it. They light up when they post an update, dim when they go quiet, and turn red when they are stuck.</p>
+  <div class="fact">
+    <span><b id="fDepts">10</b> desks</span><i>·</i>
+    <span><b id="fPeople">12</b> people</span><i>·</i>
+    <span><b id="fWorking">0</b> working now</span><i>·</i>
+    <span><b id="fToday">0</b> updates today</span><i>·</i>
+    <span id="fFeed">connecting…</span>
   </div>
 
-  <div class="spot"><span class="tag">Now</span><p id="spot"></p></div>
+  <div class="stage">
+    <div class="scan"></div>
+    <div class="floor" id="floor"></div>
+    <div class="bus" aria-hidden="true"><span></span></div>
+  </div>
 
-  <section>
-    <h2>The floor</h2>
-    <div class="grid" id="grid"></div>
-    <p class="cap">Statuses come from the company board. The clocks, countdowns and log timers tick every second in your browser.</p>
-  </section>
+  <h2>Live feed <small id="feedstate">reading</small></h2>
+  <div class="feed" id="feed"></div>
 
-  <section>
-    <h2>The six open decisions</h2>
-    <div class="decisions">
-      <h3>Stores are waiting on Yasser</h3>
-      <p>Payments, shipping, contact details, the WhatsApp line, the Arabic copy and the delivery address. The United audit cannot finish until those are settled, and the Aeltak launch needs a paid plan decision.</p>
+  <h2>Needs Yasser</h2>
+  <div class="needs">
+    <div class="card">
+      <h3>Blocked right now</h3>
+      <ul id="blocked"><li>Nothing blocked in the last update.</li></ul>
     </div>
-  </section>
+    <div class="card">
+      <h3>Stores decision</h3>
+      <p>Payments, shipping, contact details, the WhatsApp line, the Arabic copy and the delivery address. The United audit cannot finish until those are settled.</p>
+    </div>
+  </div>
 
-  <section>
-    <h2>Live log</h2>
-    <div class="log" id="log"></div>
-  </section>
-
-  <footer>Board read Sun 29 Nov at 3:05 AM Cairo. Nothing on this page is ordered, sent or published.</footer>
+  <footer id="foot">Each update is pushed by the person doing the work; the page reads the shared feed every few seconds. Nothing here is ordered, sent or published.</footer>
 </div>
 <script>
+var SID='19T4QEt9lKb39SkyI7YJeNkOMTUgQJyA7usuPMLIg4Co';
+var SHEET='Feed';
 var CAIRO='Africa/Cairo';
-var BOARD_READ=Date.parse('2026-11-29T03:05:00+02:00');
+var IDLE_MIN=15, STALL_MIN=45, POLL_MS=6000;
 
 var DEPTS=[
- {name:'Jobs',ar:'الوظايف',state:'onair',staff:'Job search agent · CV designer',
-  doing:'Gulf-first search, applying by email with the UI/UX CV. Four applications went out at 3:07.',
-  next:{label:'Daily search run',at:'2026-11-29T10:00:00+02:00'},
-  note:'Some application forms need Yasser’s answers.'},
- {name:'Clips posting',ar:'نشر الكليبات',state:'scheduled',staff:'COD and GTA posting agent',
-  doing:'Two posts a day on TikTok, YouTube Shorts and the pages, on the 6 PM to midnight window.',
-  next:{label:'Posting check',at:'2026-11-29T06:50:00+02:00',cycle:240},
-  note:'TikTok may need Yasser’s QR and the emailed code.'},
- {name:'Clip prep',ar:'تجهيز الكليبات',state:'scheduled',staff:'COD Arabic prep agent',
-  doing:'Arabic clip drafts for Content Rewards, cut and captioned for Yasser to upload from his phone.',
-  next:{label:'Prep batch',at:'2026-11-29T19:00:00+02:00',cycle:1440},
-  note:'Prepares drafts only; it does not post.'},
- {name:'Planet IF',ar:'كوكب لو',state:'onair',staff:'Video batch and socials agent',
-  doing:'Uploads 7 to 10 are scheduled on YouTube for Dec 2 and 3; 11 and 12 are next in the queue.',
-  next:{label:'Upload wake',at:'2026-11-29T18:05:00+02:00'},
-  note:'Channel and social setup continue alongside production.'},
- {name:'Social accounts',ar:'الحسابات',state:'scheduled',staff:'Accounts department',
-  doing:'Health checks on YouTube, TikTok and the pages every six hours, with a posting playbook per platform.',
-  next:{label:'Six-hour check',at:'2026-11-29T08:52:00+02:00',cycle:360},
-  note:'The TikTok health check needs Yasser’s QR and the emailed code.'},
- {name:'LinkedIn',ar:'لينكدإن',state:'onair',staff:'Engagement agent · Publishing',
-  doing:'Post 1 goes live at 11:00 AM. 58 slide images are staged and checked at 1080 by 1350.',
-  next:{label:'Publish wake',at:'2026-11-29T10:40:00+02:00'},
-  note:'Comments and replies wait for Yasser’s approval.'},
- {name:'Lokalita leads',ar:'ليدز لوكاليتا',state:'onair',staff:'Leads outreach agent',
-  doing:'Outreach running, with replies watched on Gmail. The Monday WhatsApp nudge page is ready for Yasser to send.',
-  note:'WhatsApp replies only reach us if Yasser forwards them.'},
- {name:'Stores',ar:'المتاجر',state:'waiting',staff:'Store transfer',
-  doing:'United audit holds six owner decisions. Aeltak has 29 products live behind a password.',
-  note:'Work resumes the moment the decisions land.'},
- {name:'Founder project',ar:'المشروع',state:'research',staff:'Founder project agent',
-  doing:'Research and validation across the free Lokalita tools, the clips and Planet IF.',
-  note:'Research only. No revenue is claimed.'},
- {name:'Skills and training',ar:'المهارات',state:'scheduled',staff:'Skills department',
-  doing:'A skills cycle every four hours, finding free and verifiable techniques and dating each change to the playbook.',
-  next:{label:'Skills cycle',at:'2026-11-29T06:59:00+02:00',cycle:240}}
+ {name:'Jobs',ar:'الوظايف',staff:['Job search agent','CV designer'],next:{label:'Search run',at:'2026-11-29T10:00:00+02:00'}},
+ {name:'Clips posting',ar:'نشر الكليبات',staff:['COD and GTA posting agent'],next:{label:'Posting check',at:'2026-11-29T06:50:00+02:00',cycle:240}},
+ {name:'Clip prep',ar:'تجهيز الكليبات',staff:['COD Arabic prep agent'],next:{label:'Prep batch',at:'2026-11-29T19:00:00+02:00',cycle:1440}},
+ {name:'Planet IF',ar:'كوكب لو',staff:['Video batch and socials agent'],next:{label:'Upload wake',at:'2026-11-29T18:05:00+02:00'}},
+ {name:'Social accounts',ar:'الحسابات',staff:['Accounts department'],next:{label:'Six-hour check',at:'2026-11-29T08:52:00+02:00',cycle:360}},
+ {name:'LinkedIn',ar:'لينكدإن',staff:['Engagement agent','Publishing'],next:{label:'Publish wake',at:'2026-11-29T10:40:00+02:00'}},
+ {name:'Lokalita leads',ar:'ليدز لوكاليتا',staff:['Leads outreach agent']},
+ {name:'Stores',ar:'المتاجر',staff:['Store transfer']},
+ {name:'Founder project',ar:'المشروع',staff:['Founder project agent']},
+ {name:'Skills and training',ar:'المهارات',staff:['Skills department'],next:{label:'Skills cycle',at:'2026-11-29T06:59:00+02:00',cycle:240}}
 ];
 
-var LOG=[
- {at:'2026-11-29T03:07:00+02:00',dept:'Jobs',line:'Four applications sent by email with the UI/UX CV: Digital Melon, TenTwenty, TrueForge, Design Monks.'},
- {at:'2026-11-29T03:06:30+02:00',dept:'Design',line:'CV templates being redesigned per role, one each for UI/UX, front end, Shopify and content.'},
- {at:'2026-11-29T03:06:00+02:00',dept:'Planet IF',line:'Videos 7 to 10 scheduled on YouTube, Dec 2 at 6 and 9 PM and Dec 3 at 6 and 9 PM.'},
- {at:'2026-11-29T03:06:00+02:00',dept:'LinkedIn',line:'58 slide images staged and checked at 1080 by 1350; captions split per post.'},
- {at:'2026-11-29T03:05:30+02:00',dept:'Board',line:'Live Department Status tab added to the company board and read back.'},
- {at:'2026-11-29T03:05:00+02:00',dept:'Social accounts',line:'Posting playbook issued: 6 PM to midnight, Friday and Saturday heaviest, 7 PM against 10:30 PM.'}
-];
-
-var LABEL={onair:'On air',scheduled:'Scheduled',waiting:'Waiting on you',research:'Research track'};
+var EVENTS=[], lastOk=0, lastNewest=null, feedState='connecting';
 
 function pad(n){return String(n).padStart(2,'0');}
 function clock(ms){return new Intl.DateTimeFormat('en-GB',{timeZone:CAIRO,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(ms));}
 function short(ms){return new Intl.DateTimeFormat('en-GB',{timeZone:CAIRO,hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date(ms));}
+function ago(ms){
+  var t=Math.max(0,Math.floor(ms/1000));
+  if(t<60) return t+'s';
+  var m=Math.floor(t/60); if(m<60) return m+'m '+pad(t%60)+'s';
+  var h=Math.floor(m/60); if(h<24) return h+'h '+pad(m%60)+'m';
+  return Math.floor(h/24)+'d';
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function key(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');}
+function initials(s){
+  var p=String(s||'?').split(/\s+/).filter(Boolean);
+  if(!p.length) return '·';
+  if(p.length===1) return p[0].slice(0,2).toUpperCase();
+  return (p[0][0]+p[1][0]).toUpperCase();
+}
+function normState(s){
+  var v=String(s||'').toLowerCase();
+  if(v.indexOf('block')>-1||v.indexOf('wait')>-1) return 'blocked';
+  if(v.indexOf('done')>-1||v.indexOf('finish')>-1||v.indexOf('complete')>-1) return 'done';
+  if(v.indexOf('idle')>-1) return 'idle';
+  return 'working';
+}
+function parseFeed(d){
+  var rows=(d.table&&d.table.rows)||[], out=[];
+  rows.forEach(function(r){
+    var c=r.c.map(function(x){return x?x.v:null;});
+    if(!c[0]||String(c[0]).toLowerCase()==='ts') return;
+    var ts=Date.parse(String(c[0]));
+    out.push({ts:isNaN(ts)?null:ts,dept:String(c[1]||'').trim(),emp:String(c[2]||'').trim(),state:normState(c[3]),msg:String(c[4]||'').trim()});
+  });
+  out.sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+  return out;
+}
+function loadFeed(){
+  window.google=window.google||{visualization:{Query:{setResponse:function(){}}}};
+  window.google.visualization.Query.setResponse=function(d){
+    try{
+      EVENTS=parseFeed(d); lastOk=Date.now(); feedState='live';
+      var newest=EVENTS.length?EVENTS[0].ts:null;
+      if(newest&&newest!==lastNewest){ lastNewest=newest; ping(); }
+      build();
+    }catch(e){ feedState='error'; }
+  };
+  var s=document.createElement('script');
+  s.src='https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:json&sheet='+encodeURIComponent(SHEET)+'&headers=0&_='+Date.now();
+  s.onerror=function(){ if(Date.now()-lastOk>20000) feedState='error'; };
+  document.head.appendChild(s);
+  setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },15000);
+}
+function ping(){
+  var top=EVENTS[0]; if(!top) return;
+  var pod=document.querySelector('.pod[data-k="'+key(top.dept)+'"]');
+  if(pod){ pod.classList.remove('ping'); void pod.offsetWidth; pod.classList.add('ping'); }
+}
+function latestByDept(){
+  var map={};
+  EVENTS.forEach(function(e){ var k=key(e.dept); (map[k]=map[k]||[]).push(e); });
+  return map;
+}
+function deptState(events){
+  if(!events||!events.length) return 'nosignal';
+  var top=events[0], ageMin=top.ts?(Date.now()-top.ts)/60000:0;
+  if(top.state==='blocked') return 'blocked';
+  if(top.state==='done'&&ageMin>IDLE_MIN) return 'done';
+  if(ageMin>STALL_MIN) return 'stalled';
+  if(ageMin>IDLE_MIN) return 'idle';
+  return top.state==='done'?'done':'working';
+}
+var STATE_LABEL={working:'Working',blocked:'Blocked',idle:'Idle',stalled:'Stalled',done:'Done',nosignal:'Quiet'};
+function empState(emp,events){
+  var mine=events.filter(function(e){
+    if(!e.emp) return false;
+    var a=key(e.emp), b=key(emp);
+    return a.indexOf(b)>-1||b.indexOf(a)>-1;
+  });
+  var ev=mine[0];
+  if(!ev) return 'nosignal';
+  var st=ev.state;
+  if(st==='working'&&ev.ts){
+    var age=(Date.now()-ev.ts)/60000;
+    if(age>STALL_MIN) st='stalled'; else if(age>IDLE_MIN) st='idle';
+  }
+  return st;
+}
 function targetFor(next,now){
   var start=Date.parse(next.at), span=(next.cycle||0)*60000;
-  if(span>0){ return now<start ? {target:start,span:span} : {target:start+Math.ceil((now-start)/span)*span,span:span}; }
+  if(span>0){ return now<start?{target:start,span:span}:{target:start+Math.ceil((now-start)/span)*span,span:span}; }
   return {target:start,span:0};
 }
 function countdown(ms){
-  if(ms<=0) return 'running now';
-  var t=Math.floor(ms/1000), d=Math.floor(t/86400), h=Math.floor((t%86400)/3600), m=Math.floor((t%3600)/60), s=t%60;
-  return d>0 ? d+'d '+pad(h)+':'+pad(m)+':'+pad(s) : pad(h)+':'+pad(m)+':'+pad(s);
+  if(ms<=0) return 'now';
+  var t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor((t%86400)/3600),m=Math.floor((t%3600)/60),s=t%60;
+  return d>0?d+'d '+pad(h)+':'+pad(m):pad(h)+':'+pad(m)+':'+pad(s);
 }
-function ago(ms){
-  var t=Math.max(0,Math.floor(ms/1000));
-  if(t<60) return t+'s ago';
-  var m=Math.floor(t/60); if(m<60) return m+'m '+pad(t%60)+'s ago';
-  var h=Math.floor(m/60); if(h<24) return h+'h '+pad(m%60)+'m ago';
-  return Math.floor(h/24)+'d ago';
-}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
-var grid=document.getElementById('grid'), logEl=document.getElementById('log'), built=false;
+function podHtml(d,byDept){
+  var evs=byDept[key(d.name)]||[];
+  var st=deptState(evs), top=evs[0], now=Date.now();
+  var avatars=d.staff.map(function(emp){
+    var s=empState(emp,evs);
+    return '<span class="av '+s+'" title="'+esc(emp)+' · '+STATE_LABEL[s]+'">'+initials(emp)+'</span>';
+  }).join('');
+  var timing=d.next?targetFor(d.next,now):null;
+  return '<article class="pod '+st+'" data-k="'+key(d.name)+'">'
+    +'<div class="bench"><div class="ground"></div>'
+    +'<div class="desk"><div class="screen"><b></b></div><div class="kb"></div></div><div class="mug"></div><div class="plant"></div><div class="typing"><i></i><i></i><i></i></div>'
+    +'<div class="people">'+avatars+'</div></div>'
+    +'<div class="podhead"><span class="dept">'+esc(d.name)+'<em lang="ar" dir="rtl">'+esc(d.ar)+'</em></span><span class="chip '+st+'">'+STATE_LABEL[st]+'</span></div>'
+    +'<p class="names">'+esc(d.staff.join(' · '))+'</p>'
+    +'<p class="line">'+(top?esc(top.msg):'Waiting for the first update from this desk.')+'</p>'
+    +'<div class="meta"><span class="dot"></span><span class="age" '+(top&&top.ts?'data-age="'+top.ts+'"':'')+'>'+(top&&top.ts?ago(now-top.ts)+' ago':'no update yet')+'</span>'
+    +(timing?'<span class="next" data-target="'+timing.target+'" data-span="'+timing.span+'">'+countdown(timing.target-now)+'</span>':'')
+    +'</div></article>';
+}
 
 function build(){
-  grid.innerHTML=DEPTS.map(function(d){
-    return '<article class="card">'
-      +'<div class="card-top"><span class="pill '+(d.state==='onair'?'onair-pill':d.state==='waiting'?'wait-pill':d.state==='research'?'research-pill':'')+'"><i></i>'+LABEL[d.state]+'</span>'
-      +'<span class="count" data-count="'+esc(d.name)+'"></span></div>'
-      +'<h3>'+esc(d.name)+' <span lang="ar" dir="rtl">'+esc(d.ar)+'</span></h3>'
-      +'<p>'+esc(d.doing)+'</p>'
-      +'<div class="staff">On shift: '+esc(d.staff)+'</div>'
-      +(d.next?'<div class="timing"><span class="next">'+esc(d.next.label)+', '+short(Date.parse(d.next.at))+' Cairo</span><span class="progress"><span data-bar="'+esc(d.name)+'" style="width:0%"></span></span></div>':'')
-      +(d.note?'<div class="note">'+esc(d.note)+'</div>':'')
-      +'</article>';
-  }).join('');
-  logEl.innerHTML=LOG.map(function(e,i){
-    return '<div class="row"><span class="when">'+short(Date.parse(e.at))+'<span data-ago="'+i+'"></span></span>'
-      +'<span class="what"><strong>'+esc(e.dept)+'</strong> '+esc(e.line)+'</span></div>';
-  }).join('');
-  document.getElementById('fact').textContent=DEPTS.length+' departments · '+DEPTS.reduce(function(n,d){return n+d.staff.split('·').length;},0)+' on the roster';
-  built=true;
+  var byDept=latestByDept(), known={};
+  var html=DEPTS.map(function(d){ known[key(d.name)]=true; return podHtml(d,byDept); }).join('');
+
+  var extra={};
+  EVENTS.forEach(function(e){ if(!known[key(e.dept)]) extra[e.dept||'Unassigned']=1; });
+  Object.keys(extra).forEach(function(name){
+    var evs=byDept[key(name)]||[], st=deptState(evs), top=evs[0];
+    html+='<article class="pod '+st+'" data-k="'+key(name)+'">'
+      +'<div class="bench"><div class="ground"></div><div class="desk"><div class="screen"><b></b></div></div><div class="mug"></div><div class="plant"></div>'
+      +'<div class="people"><span class="av '+st+'">'+initials(top?top.emp:name)+'</span></div></div>'
+      +'<div class="podhead"><span class="dept">'+esc(name)+'</span><span class="chip '+st+'">'+STATE_LABEL[st]+'</span></div>'
+      +'<p class="names">'+esc(top?top.emp:'')+'</p>'
+      +'<p class="line">'+esc(top?top.msg:'')+'</p>'
+      +'<div class="meta"><span class="dot"></span><span class="age" '+(top&&top.ts?'data-age="'+top.ts+'"':'')+'>'+(top&&top.ts?ago(Date.now()-top.ts)+' ago':'no update yet')+'</span></div></article>';
+  });
+
+  var counts={working:0,blocked:0,idle:0,stalled:0,done:0,nosignal:0};
+  Object.keys(byDept).forEach(function(k){ counts[deptState(byDept[k])]++; });
+  var blocked=EVENTS.filter(function(e){return e.state==='blocked';});
+
+  html+='<div class="tile"><h4>Inbox · needs Yasser</h4><div class="big">'+blocked.length+'</div>'
+    +'<div class="sub">'+(blocked.length?esc(blocked[0].dept+': '+blocked[0].msg):'Nothing blocked right now.')+'</div></div>';
+
+  var now=Date.now(), buckets=new Array(30).fill(0);
+  EVENTS.forEach(function(e){
+    if(!e.ts) return;
+    var mins=Math.floor((now-e.ts)/120000);
+    if(mins>=0&&mins<30) buckets[29-mins]++;
+  });
+  var max=Math.max(1,Math.max.apply(null,buckets));
+  html+='<div class="tile"><h4>Activity · last hour</h4><div class="sub">'+counts.working+' on air · '+counts.idle+' idle · '+(counts.blocked+counts.stalled)+' blocked</div>'
+    +'<div class="bars">'+buckets.map(function(n){return '<i class="'+(n?'on':'')+'" style="height:'+(n?Math.max(12,Math.round(n/max*100)):4)+'%"></i>';}).join('')+'</div></div>';
+
+  document.getElementById('floor').innerHTML=html;
+
+  document.getElementById('feed').innerHTML=EVENTS.slice(0,18).map(function(e){
+    return '<div class="frow"><span class="t">'+(e.ts?short(e.ts):'—')+'</span><span class="s '+e.state+'"></span>'
+      +'<span class="b"><b>'+esc(e.dept||'—')+'</b> '+(e.emp?'<i>'+esc(e.emp)+' · </i>':'')+esc(e.msg)+'</span></div>';
+  }).join('')||'<div class="frow"><span class="b">No updates yet.</span></div>';
+
+  document.getElementById('blocked').innerHTML=blocked.length?blocked.slice(0,4).map(function(e){
+    return '<li><b>'+esc(e.dept)+'</b>'+(e.emp?' · '+esc(e.emp):'')+': '+esc(e.msg)+'</li>';
+  }).join(''):'<li>Nothing blocked in the last update.</li>';
+
+  var people=DEPTS.reduce(function(n,d){return n+d.staff.length;},0);
+  var today=new Date(); today.setHours(0,0,0,0);
+  document.getElementById('fDepts').textContent=DEPTS.length;
+  document.getElementById('fPeople').textContent=people;
+  document.getElementById('fWorking').textContent=counts.working;
+  document.getElementById('fToday').textContent=EVENTS.filter(function(e){return e.ts&&e.ts>=today.getTime();}).length;
 }
 
 function tick(){
-  if(!built) build();
   var now=Date.now();
   document.getElementById('clock').textContent=clock(now);
-  document.getElementById('topclock').textContent='Cairo '+clock(now);
-  document.getElementById('read').textContent='Board read '+short(BOARD_READ)+', '+ago(now-BOARD_READ);
-
-  DEPTS.forEach(function(d){
-    var el=grid.querySelector('[data-count="'+d.name+'"]');
-    if(!d.next){ if(el) el.textContent=''; return; }
-    var t=targetFor(d.next,now), ms=t.target-now;
-    if(el) el.textContent=countdown(ms);
-    var bar=grid.querySelector('[data-bar="'+d.name+'"]');
-    if(bar && t.span>0) bar.style.width=Math.min(100,Math.max(0,(1-ms/t.span)*100))+'%';
+  var live=feedState==='live';
+  var pill=document.getElementById('livepill');
+  pill.className='livepill'+(live?'':' off');
+  pill.innerHTML='<i></i>'+(live?'Live':'Reconnecting');
+  document.getElementById('fFeed').textContent=lastOk?('feed read '+ago(now-lastOk)+' ago'):'connecting…';
+  document.getElementById('feedstate').textContent=live?'live':'reconnecting';
+  document.querySelectorAll('[data-age]').forEach(function(el){
+    var t=parseInt(el.getAttribute('data-age'),10);
+    if(t) el.textContent=ago(now-t)+' ago';
   });
-
-  var live=DEPTS.filter(function(d){return d.state==='onair'||d.state==='scheduled';});
-  var s=live[Math.floor(now/6000)%live.length];
-  var extra='';
-  if(s.next){ var st=targetFor(s.next,now); extra=' Next up in '+countdown(st.target-now)+'.'; }
-  document.getElementById('spot').innerHTML='<strong>'+esc(s.name)+'</strong> '+esc(s.doing)+esc(extra);
-
-  LOG.forEach(function(e,i){
-    var el=logEl.querySelector('[data-ago="'+i+'"]');
-    if(el) el.textContent=ago(now-Date.parse(e.at));
+  document.querySelectorAll('[data-target]').forEach(function(el){
+    var target=parseInt(el.getAttribute('data-target'),10);
+    var span=parseInt(el.getAttribute('data-span'),10)||0;
+    if(span>0&&now>target){ target=target+Math.ceil((now-target)/span)*span; el.setAttribute('data-target',target); }
+    el.textContent=countdown(target-now);
   });
+  if(lastOk&&now-lastOk>POLL_MS*3) feedState='error';
 }
 
-build(); tick();
+loadFeed(); tick();
 setInterval(tick,1000);
+setInterval(loadFeed,POLL_MS);
 </script>
 </body>
 </html>
