@@ -202,9 +202,9 @@ function loadFeed(){
       if(newest&&newest!==prev){
         lastNewest=newest;
         var fresh={}; EVENTS.forEach(function(e){ if(e.ts&&e.ts>=(prev||0)) fresh[key(e.dept)+'|'+key(e.emp)]=true; });
-        newKeys=fresh; onNewEvents();
+        newKeys=fresh; if(window.__f) window.__f.onNew();
       }
-      renderUI(); syncPeople();
+      renderUI(); if(window.__f) window.__f.sync();
     }catch(e){ if(window.__errs) window.__errs.push('feed: '+e.message); if(Date.now()-lastOk>25000){feedState='error'; renderUI();} }
   };
   var s=document.createElement('script');
@@ -272,7 +272,7 @@ function renderUI(){
     var row=document.createElement('div');
     row.className='rrow'+(selected&&selected.dept===d.name?' on':'');
     row.innerHTML='<i class="dot '+st+'"></i><span class="rname">'+esc(d.name)+'</span><span class="rage">'+(ev&&ev.ts?ago(Date.now()-ev.ts):'—')+'</span>';
-    row.onclick=function(){ focusDept(i); };
+    row.onclick=function(){ if(window.__f) window.__f.focus(i); };
     ros.appendChild(row);
   });
 
@@ -829,6 +829,7 @@ loadFeed();
 setInterval(loadFeed,6000);
 requestAnimationFrame(tick);
 setTimeout(function(){ $('boot').classList.add('gone'); },500);
+window.__f={onNew:onNewEvents,sync:syncPeople,focus:focusDept};
 window.__floorReady=true;
 }
 </script>
