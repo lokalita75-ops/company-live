@@ -297,7 +297,7 @@ renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.12;
+renderer.toneMappingExposure=1.2;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 
 const scene=new THREE.Scene();
@@ -488,7 +488,7 @@ podRing.rotation.x=-Math.PI/2; podRing.position.y=0.03; podium.add(podRing);
 podium.position.set(0,0,3.15); scene.add(podium);
 
 /* -------------------------------------------------------------- desks */
-const deskTopMat=new THREE.MeshStandardMaterial({color:0xd7c2a4,roughness:0.55,metalness:0.05});
+const deskTopMat=new THREE.MeshStandardMaterial({color:0xc9ad8e,roughness:0.62,metalness:0.04});
 const deskLegMat=new THREE.MeshStandardMaterial({color:0x33302d,roughness:0.5,metalness:0.5});
 const chairMat=new THREE.MeshStandardMaterial({color:0x2c3338,roughness:0.8});
 const screenMat=new THREE.MeshStandardMaterial({color:0x0d1b1c,emissive:0x2f8f7d,emissiveIntensity:1.5,side:THREE.DoubleSide});
@@ -505,6 +505,13 @@ function makeDesk(x,z,slots){
   });
   var beam=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.05,0.06),deskLegMat);
   beam.position.set(0,0.16,0); g.add(beam);
+  var lampArm=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.46,8),deskLegMat);
+  lampArm.position.set(-0.95,1.0,0.24); lampArm.rotation.z=0.28; g.add(lampArm);
+  var lampShade=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.2,14,1,true),
+    new THREE.MeshStandardMaterial({color:0xd2762f,roughness:0.55,metalness:0.25,side:THREE.DoubleSide}));
+  lampShade.position.set(-0.86,1.2,0.3); lampShade.rotation.x=0.5; lampShade.castShadow=true; g.add(lampShade);
+  var lampGlow=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8),new THREE.MeshBasicMaterial({color:0xffcf9a}));
+  lampGlow.position.set(-0.85,1.15,0.33); g.add(lampGlow);
 
   slots.forEach(function(sx){
     /* laptop */
@@ -629,8 +636,10 @@ function makePerson(dept,emp,idx,px,pz){
   halo.rotation.x=-Math.PI/2; halo.position.y=0.03; g.add(halo);
 
   /* name tag */
-  var tag=textSprite([emp,dept],{bg:'rgba(16,13,14,.86)',border:'rgba(255,255,255,.18)',fontSize:44,scaleX:2.15,w:520,h:180});
-  tag.position.y=1.66; g.add(tag);
+  var shortEmp=emp.replace(/\s*agent$/i,'');
+  if(shortEmp.length>20) shortEmp=shortEmp.slice(0,19)+'…';
+  var tag=textSprite([shortEmp,dept],{bg:'rgba(16,13,14,.88)',border:'rgba(255,255,255,.2)',fontSize:52,scaleX:2.0,w:520,h:180});
+  tag.position.y=1.6; g.add(tag);
 
   /* alert icon */
   var alert=textSprite(['!'],{bg:'rgba(255,95,103,.92)',border:'rgba(255,255,255,.5)',color:'#1a0f10',fontSize:74,scaleX:0.55,w:160,h:160,weight:800});
@@ -663,8 +672,8 @@ DEPTS.forEach(function(d,i){
     p.userData.lid=lids[j]?lids[j].userData.screen:null;
     PEOPLE.push(p);
   });
-  var bubble=textSprite([d.name],{bg:'rgba(14,12,13,.94)',border:'rgba(124,196,176,.45)',fontSize:40,scaleX:3.0,w:620,h:200,color:'#f6efe9',color2:'#cfc6c1'});
-  bubble.position.set(pos[0],2.42,pos[1]-1.05); bubble.visible=false; scene.add(bubble);
+  var bubble=textSprite([d.name],{bg:'rgba(14,12,13,.95)',border:'rgba(124,196,176,.45)',fontSize:38,scaleX:2.45,w:600,h:158,color:'#f6efe9',color2:'#d6cdc8'});
+  bubble.position.set(pos[0],2.34,pos[1]-1.05); bubble.visible=false; scene.add(bubble);
   BUBBLES[key(d.name)]=bubble;
 });
 
@@ -703,20 +712,26 @@ function syncPeople(){
     if(st==='nosignal') st=deptState(devs);
     p.userData.state=st;
   });
+  var cand=[];
   DEPTS.forEach(function(d){
-    var k=key(d.name), devs=m[k]||[], ev=devs[0], b=BUBBLES[k];
+    var k=key(d.name), devs=m[k]||[], ev=devs[0];
+    if(ev&&ev.msg&&ev.ts&&(Date.now()-ev.ts)/60000<15) cand.push({k:k,ev:ev,st:deptState(devs)});
+  });
+  cand.sort(function(a,b){return (b.ev.ts||0)-(a.ev.ts||0);});
+  var show={};
+  cand.slice(0,4).forEach(function(c){ show[c.k]=c; });
+  DEPTS.forEach(function(d){
+    var k=key(d.name), b=BUBBLES[k];
     if(!b) return;
-    if(ev&&ev.msg&&ev.ts&&(Date.now()-ev.ts)/60000<90){
-      var msg=ev.msg.length>92?ev.msg.slice(0,89)+'…':ev.msg;
-      var lines=wrap(msg,36).slice(0,2);
-      var st=deptState(devs);
-      var sp=textSprite([d.name].concat(lines),{bg:'rgba(14,12,13,.94)',
-        border:(st==='blocked'||st==='stalled')?'rgba(255,95,103,.62)':'rgba(124,196,176,.42)',
-        fontSize:38,scaleX:3.0,w:640,h:210,color:'#f6efe9',color2:'#d6cdc8'});
-      if(b.material.map) b.material.map.dispose();
-      b.material.map=sp.material.map; b.material.needsUpdate=true;
-      b.visible=true;
-    } else { b.visible=false; }
+    var c=show[k];
+    if(!c){ b.visible=false; return; }
+    var msg=c.ev.msg.length>62?c.ev.msg.slice(0,59)+'…':c.ev.msg;
+    var sp=textSprite([d.name].concat(wrap(msg,44).slice(0,2)),{bg:'rgba(14,12,13,.95)',
+      border:(c.st==='blocked'||c.st==='stalled')?'rgba(255,95,103,.65)':'rgba(124,196,176,.5)',
+      fontSize:38,scaleX:2.45,w:600,h:158,color:'#f6efe9',color2:'#d6cdc8'});
+    if(b.material.map) b.material.map.dispose();
+    b.material.map=sp.material.map; b.material.needsUpdate=true;
+    b.visible=true;
   });
 }
 
