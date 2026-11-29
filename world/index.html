@@ -306,7 +306,7 @@ scene.fog=new THREE.Fog(0x0e0c0d,26,54);
 
 const camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,0.1,220);
 const camTarget=new THREE.Vector3(0,0.9,0);
-const cam={theta:0,phi:1.0,r:23.5};
+const cam={theta:0,phi:1.03,r:27.0};
 function placeCamera(){
   var p=Math.min(Math.max(cam.phi,0.18),1.16), t=cam.theta;
   camera.position.set(
@@ -673,7 +673,7 @@ DEPTS.forEach(function(d,i){
     PEOPLE.push(p);
   });
   var bubble=textSprite([d.name],{bg:'rgba(14,12,13,.95)',border:'rgba(124,196,176,.45)',fontSize:38,scaleX:2.45,w:600,h:158,color:'#f6efe9',color2:'#d6cdc8'});
-  bubble.position.set(pos[0],2.5,pos[1]-1.05); bubble.visible=false; scene.add(bubble);
+  bubble.position.set(pos[0],2.72,pos[1]-1.05); bubble.visible=false; scene.add(bubble);
   BUBBLES[key(d.name)]=bubble;
 });
 
@@ -719,16 +719,16 @@ function syncPeople(){
   });
   cand.sort(function(a,b){return (b.ev.ts||0)-(a.ev.ts||0);});
   var show={};
-  cand.slice(0,3).forEach(function(c){ show[c.k]=c; });
+  cand.slice(0,2).forEach(function(c){ show[c.k]=c; });
   DEPTS.forEach(function(d){
     var k=key(d.name), b=BUBBLES[k];
     if(!b) return;
     var c=show[k];
     if(!c){ b.visible=false; return; }
-    var msg=c.ev.msg.length>62?c.ev.msg.slice(0,59)+'…':c.ev.msg;
+    var msg=c.ev.msg.length>52?c.ev.msg.slice(0,49)+'…':c.ev.msg;
     var sp=textSprite([d.name].concat(wrap(msg,44).slice(0,2)),{bg:'rgba(14,12,13,.95)',
       border:(c.st==='blocked'||c.st==='stalled')?'rgba(255,95,103,.65)':'rgba(124,196,176,.5)',
-      fontSize:38,scaleX:2.45,w:600,h:158,color:'#f6efe9',color2:'#d6cdc8'});
+      fontSize:40,scaleX:2.8,w:600,h:158,color:'#f6efe9',color2:'#d6cdc8'});
     if(b.material.map) b.material.map.dispose();
     b.material.map=sp.material.map; b.material.needsUpdate=true;
     b.visible=true;
