@@ -311,7 +311,7 @@ scene.fog=new THREE.Fog(0x0e0c0d,26,54);
 
 const camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,0.1,220);
 const camTarget=new THREE.Vector3(0,0.9,0);
-const cam={theta:0,phi:1.02,r:25.0};
+const cam={theta:0,phi:1.02,r:26.6};
 function placeCamera(){
   var p=Math.min(Math.max(cam.phi,0.18),1.16), t=cam.theta;
   camera.position.set(
@@ -382,7 +382,7 @@ var sk=new THREE.Mesh(new THREE.BoxGeometry(ROOM_W,0.18,0.06),skirtMat);
 sk.position.set(0,0.09,-ROOM_D/2+0.14); scene.add(sk);
 
 /* window band on the back wall + daylight behind it */
-const winMat=new THREE.MeshBasicMaterial({color:0xfff2da});
+const winMat=new THREE.MeshBasicMaterial({color:0xffe6c4});
 const frameMat=new THREE.MeshStandardMaterial({color:0x3a332e,roughness:0.55,metalness:0.35});
 function windowBand(cx,cz,rot,len){
   var g=new THREE.Group();
@@ -494,6 +494,14 @@ podRing.rotation.x=-Math.PI/2; podRing.position.y=0.03; podium.add(podRing);
 podium.position.set(0,0,2.85); scene.add(podium);
 
 /* -------------------------------------------------------------- desks */
+function contactTex(){
+  var c=document.createElement('canvas'); c.width=c.height=128; var x=c.getContext('2d');
+  var g=x.createRadialGradient(64,64,4,64,64,62);
+  g.addColorStop(0,'rgba(0,0,0,0.55)'); g.addColorStop(0.55,'rgba(0,0,0,0.28)'); g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g; x.fillRect(0,0,128,128);
+  return new THREE.CanvasTexture(c);
+}
+const contactMat=new THREE.MeshBasicMaterial({map:contactTex(),transparent:true,depthWrite:false,opacity:0.75});
 const deskTopMat=new THREE.MeshStandardMaterial({color:0xc9ad8e,roughness:0.62,metalness:0.04});
 const deskLegMat=new THREE.MeshStandardMaterial({color:0x33302d,roughness:0.5,metalness:0.5});
 const chairMat=new THREE.MeshStandardMaterial({color:0x2c3338,roughness:0.8});
@@ -554,6 +562,8 @@ function makeDesk(x,z,slots){
     }
   });
 
+  var cs=new THREE.Mesh(new THREE.PlaneGeometry(3.2,2.1),contactMat);
+  cs.rotation.x=-Math.PI/2; cs.position.set(0,0.015,0.05); g.add(cs);
   g.position.set(x,0,z);
   scene.add(g);
   return g;
@@ -838,8 +848,8 @@ const tickClock=new THREE.Clock();
 const tmpCol=new THREE.Color(), cA=new THREE.Color(), cB=new THREE.Color();
 
 /* day / night palettes */
-const DAY={bg:0x0e0c0d,key:2.6,keyCol:0xffd9ae,hemi:0.95,amb:0.3,fill:0.45,win:0xfff2da,day:0.3,pend:16,exp:1.2};
-const NIGHT={bg:0x07070b,key:0.55,keyCol:0xa9bcd8,hemi:0.32,amb:0.13,fill:0.22,win:0x1b2a48,day:0.1,pend:26,exp:1.12};
+const DAY={bg:0x0e0c0d,key:2.5,keyCol:0xffd3a2,hemi:0.9,amb:0.28,fill:0.45,win:0xffe6c4,day:0.22,pend:18,exp:1.16};
+const NIGHT={bg:0x06060a,key:0.45,keyCol:0x9db2d6,hemi:0.2,amb:0.1,fill:0.18,win:0x16233c,day:0.08,pend:42,exp:1.05};
 let modeT=0, modeTarget=0;
 function ln(a,b,t){return a+(b-a)*t;}
 function applyMode(m){
