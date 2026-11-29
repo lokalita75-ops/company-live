@@ -121,7 +121,7 @@ h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.02;le
   <div class="facts">
     <span><b id="fDepts">11</b> desks</span><span>·</span>
     <span><b id="fPeople">13</b> people</span><span>·</span>
-    <span><b id="fWorking">0</b> working</span><span>·</span>
+    <span><b id="fWorking">0</b> active this hour</span><span>·</span>
     <span><b id="fUpdates">0</b> updates today</span><span>·</span>
     <span id="fRead">waiting for feed</span>
   </div>
@@ -257,8 +257,8 @@ const $=function(id){return document.getElementById(id);};
 function renderUI(){
   var m=byDept(), working=0, today=0, ds=dayStart();
   DEPTS.forEach(function(d){
-    var st=deptState(m[key(d.name)]);
-    if(st==='working') working++;
+    var evs=m[key(d.name)]||[], top=evs[0];
+    if(top&&top.ts&&(Date.now()-top.ts)/60000<=60) working++;
     (m[key(d.name)]||[]).forEach(function(e){ if(e.ts&&e.ts>=ds) today++; });
   });
   $('fDepts').textContent=DEPTS.length;
@@ -311,7 +311,7 @@ scene.fog=new THREE.Fog(0x0e0c0d,26,54);
 
 const camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,0.1,220);
 const camTarget=new THREE.Vector3(0,0.9,0);
-const cam={theta:0,phi:1.03,r:27.0};
+const cam={theta:0,phi:1.02,r:25.0};
 function placeCamera(){
   var p=Math.min(Math.max(cam.phi,0.18),1.16), t=cam.theta;
   camera.position.set(
