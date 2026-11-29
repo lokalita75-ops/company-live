@@ -46,9 +46,9 @@ h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.02;le
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
 
 /* roster */
-.roster{position:fixed;top:56px;right:20px;width:236px;max-height:calc(100vh - 210px);overflow:auto;background:rgba(22,18,19,.82);border:1px solid var(--line);border-radius:18px;padding:12px 10px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.roster{position:fixed;top:56px;right:20px;width:236px;max-height:calc(100vh - 120px);overflow:auto;background:rgba(22,18,19,.82);border:1px solid var(--line);border-radius:18px;padding:12px 10px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .roster h2{margin:2px 6px 10px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);font-weight:600}
-.rrow{display:flex;align-items:center;gap:9px;padding:6px 7px;border-radius:10px;cursor:pointer;transition:background .18s}
+.rrow{display:flex;align-items:center;gap:9px;padding:3.5px 7px;border-radius:10px;cursor:pointer;transition:background .18s}
 .rrow:hover{background:rgba(255,255,255,.055)}
 .rrow.on{background:rgba(124,196,176,.11)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--ink4);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.03)}
@@ -315,8 +315,8 @@ scene.background=new THREE.Color(0x0e0c0d);
 scene.fog=new THREE.Fog(0x0e0c0d,26,54);
 
 const camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,0.1,220);
-const camTarget=new THREE.Vector3(0,0.9,0);
-const cam={theta:0,phi:0.99,r:30.5};
+const camTarget=new THREE.Vector3(0,0.85,0.7);
+const cam={theta:0,phi:0.97,r:28.6};
 function placeCamera(){
   var p=Math.min(Math.max(cam.phi,0.18),1.16), t=cam.theta;
   camera.position.set(
